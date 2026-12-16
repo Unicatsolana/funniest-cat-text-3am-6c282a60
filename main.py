@@ -15,9 +15,14 @@ def validate_line(line):
         raise SystemExit(f"line length {len(line)} outside 1-120")
     if line != line.strip() or not line.strip():
         raise SystemExit("line must not be blank or padded with whitespace")
+    if "\n" in line or "\r" in line:
+        raise SystemExit("line must be a single line, without line breaks")
     if any(ord(char) < 32 or ord(char) == 127 for char in line):
-        raise SystemExit("line must be a single line without control characters")
-    line.encode("utf-8")
+        raise SystemExit("line must not contain control characters")
+    try:
+        line.encode("utf-8")
+    except UnicodeEncodeError as error:
+        raise SystemExit(f"line is not valid UTF-8 text: {error}") from error
     return line
 
 
@@ -26,8 +31,8 @@ def main(argv):
         print(f"usage: {argv[0]} [output_dir]", file=sys.stderr)
         return 2
     output_dir = argv[1] if len(argv) > 1 else "/output"
-    if not output_dir.strip():
-        print("output_dir must not be empty", file=sys.stderr)
+    if not output_dir.strip() or "\x00" in output_dir:
+        print("output_dir must be a non-empty path without NUL bytes", file=sys.stderr)
         return 2
     validate_line(LINE)
     if os.path.exists(output_dir) and not os.path.isdir(output_dir):
