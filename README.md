@@ -4,7 +4,7 @@
 ![rank](https://make.fun/badge/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60/Unicatsolana/funniest-cat-text-3am-6c282a60/rank.svg)
 ![reward](https://make.fun/badge/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60/Unicatsolana/funniest-cat-text-3am-6c282a60/reward.svg)
 
-Bounty: https://make.fun/bounty/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60
+Bounty: [The Funniest One-Line Text From Your Cat at 3 A.M. on make.fun](https://make.fun/bounty/u-quiet-lynx-81-4630-the-funniest-one-line-text-from-6c282a60)
 
 One line, in the cat's own voice:
 
